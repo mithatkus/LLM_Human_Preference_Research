@@ -2,38 +2,6 @@
 
 This project is an econometric analysis of human judge behavior in LLM evaluation benchmarks. Using the LMSYS Chatbot Arena and Alpaca Human Preference datasets, we estimate judge-level fixed effects, feature-based preference weights derived from 23 response quality features (arxiv:2310.13548), and a Fox-Kim-Ryan-Bajari (FKRB) random coefficients logit model to capture heterogeneity in judge preferences across evaluators.
 
-## Repository Structure
-
-```
-LLM_Human_Preference_Research/
-├── notebooks/
-│   ├── 01_exploratory_analysis.ipynb            # Exploratory analysis: preference matrices, topic modeling
-│   ├── 02_mle_with_judge_fixed_effects.ipynb    # MLE estimation with judge fixed effects
-│   ├── 03_mle_without_judge_fixed_effects.ipynb # MLE estimation using 23 response quality features
-│   ├── 04_fkrb_validation.ipynb                 # Validates Python FKRB against Julia reference implementation
-│   ├── 05_fkrb_chatbot_arena.ipynb              # FKRB random coefficients on Chatbot Arena
-│   └── 06_fkrb_alpaca.ipynb                     # FKRB random coefficients on Alpaca dataset
-├── scripts/
-│   ├── FKRB.jl                                  # Julia reference implementation of the FKRB estimator
-│   ├── FKRB_feature_estimation.py               # Python FKRB estimation on 33K×23 feature dataset
-│   └── compare_julia_python.py                  # Runs both implementations and compares outputs
-├── data/
-│   └── outputs/
-│       ├── feature_labels.csv                   # 23 response quality feature labels (Chatbot Arena)
-│       ├── alpaca_feature_labels.csv            # Feature labels for the Alpaca dataset
-│       ├── feature_weights.csv                  # MLE feature weight estimates (with intercepts)
-│       ├── feature_weights_global_only.csv      # MLE feature weights (global terms only)
-│       ├── feature_weights_global_only_final.csv# Final MLE feature weights after refinement
-│       ├── judge_utilities.csv                  # Estimated utility parameters per judge
-│       ├── judge_fe_results_final.csv           # Full MLE results with judge fixed effects
-│       ├── chatbotarena_estimation_results.csv  # FKRB estimation results for Chatbot Arena
-│       ├── chatbotarena_share_df.csv            # Predicted shares from FKRB (Chatbot Arena)
-│       ├── alpaca_estimation_results.csv        # FKRB estimation results for Alpaca
-│       └── alpaca_share_df.csv                  # Predicted shares from FKRB (Alpaca)
-├── requirements.txt                             # Python dependencies
-└── README.md
-```
-
 ## Pipeline Overview
 
 1. **Exploratory Analysis** (`01_exploratory_analysis.ipynb`) — Loads the Chatbot Arena dataset, builds judge-model preference matrices, and runs topic modeling to characterize the evaluation landscape.
