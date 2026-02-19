@@ -5,7 +5,9 @@ huggingface-hub
 joblib
 matplotlib
 numpy
+openai
 pandas
+python-dotenv
 pytorch-lightning
 scikit-learn
 scipy
