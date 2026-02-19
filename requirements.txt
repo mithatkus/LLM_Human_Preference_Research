@@ -1,0 +1,14 @@
+cvxpy
+datasets
+econml
+huggingface-hub
+joblib
+matplotlib
+numpy
+pandas
+pytorch-lightning
+scikit-learn
+scipy
+seaborn
+sentence-transformers
+torch
